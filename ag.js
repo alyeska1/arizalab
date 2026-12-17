@@ -63,13 +63,3 @@ async function durumGuncelle(kimlik, durum) {
 async function arizaSil(kimlik) {
   await istekGonder("DELETE", `${AYAR.DUGUM}/${kimlik}`);
 }
-```[cite: 8, 9]
-
-### Yapılacak Kısa Adımlar
-
-* GitHub deponda `ag.js` dosyasını açıp sağ üstteki **kalem (düzenle)** simgesine tıkla[cite: 7, 8].
-* Mevcut kodlara dokunmadan dosyanın en altına inip yukarıdaki 4 fonksiyonu yapıştır[cite: 7, 8].
-* Sayfanın altından **Commit changes** ile kaydet[cite: 6].
-* Rehberde bu bölümün ardından gelen **B6** adımı için yayın güncellenince (`index.html` ve `ekran.js`) devam edebiliriz[cite: 6, 10, 11].
-
-Kodu yapıştırıp commit ettikten sonra istersen **B6** adımına geçelim mi?

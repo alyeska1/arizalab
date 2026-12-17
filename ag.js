@@ -1,3 +1,17 @@
+class BulutHatasi extends Error {
+  constructor(mesaj, durumKodu) {
+    super(mesaj);
+    this.name = "BulutHatasi";
+    this.durumKodu = durumKodu;
+  }
+}
+
+class BulutaUlasilamadi extends Error {
+  constructor(mesaj) {
+    super(mesaj);
+    this.name = "BulutaUlasilamadi";
+  }
+}
 function bekle(ms) {
   return new Promise(coz => setTimeout(coz, ms));
 }

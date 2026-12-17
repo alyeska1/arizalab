@@ -45,3 +45,31 @@ async function istekGonder(yontem, yol, veri) {
   if (!cevap.ok) throw new BulutHatasi(`HTTP ${cevap.status}: ${metin}`, cevap.status);
   return metin ? JSON.parse(metin) : null;
 }
+// B2-B5: CRUD
+async function arizaBildir(lab, cihaz, aciklama) {
+  const kayit = { lab, cihaz, aciklama, durum: "acik", zaman: new Date().toISOString() };
+  const cevap = await istekGonder("POST", AYAR.DUGUM, kayit);
+  return cevap.name;
+}
+
+async function arizalariListele() {
+  return (await istekGonder("GET", AYAR.DUGUM)) || {};
+}
+
+async function durumGuncelle(kimlik, durum) {
+  return istekGonder("PATCH", `${AYAR.DUGUM}/${kimlik}`, { durum });
+}
+
+async function arizaSil(kimlik) {
+  await istekGonder("DELETE", `${AYAR.DUGUM}/${kimlik}`);
+}
+```[cite: 8, 9]
+
+### Yapılacak Kısa Adımlar
+
+* GitHub deponda `ag.js` dosyasını açıp sağ üstteki **kalem (düzenle)** simgesine tıkla[cite: 7, 8].
+* Mevcut kodlara dokunmadan dosyanın en altına inip yukarıdaki 4 fonksiyonu yapıştır[cite: 7, 8].
+* Sayfanın altından **Commit changes** ile kaydet[cite: 6].
+* Rehberde bu bölümün ardından gelen **B6** adımı için yayın güncellenince (`index.html` ve `ekran.js`) devam edebiliriz[cite: 6, 10, 11].
+
+Kodu yapıştırıp commit ettikten sonra istersen **B6** adımına geçelim mi?

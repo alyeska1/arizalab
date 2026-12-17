@@ -1,3 +1,11 @@
+function bekle(ms) {
+  return new Promise(coz => setTimeout(coz, ms));
+}
+
+// ------------------------------------------------------- B1: adres üretimi
+async function adresYap(yol) {
+  return `${AYAR.DB_URL}/${yol}.json`;
+}
 // ------------------------------------------------- B9: tek kapı (tekrar denemeli)
 async function istekGonder(yontem, yol, veri) {
   const adres = await adresYap(yol);
